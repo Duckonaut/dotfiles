@@ -12,6 +12,13 @@ hl.monitor {
     scale = 1,
 }
 
+hl.monitor {
+    output = "",
+    mode = "preferred",
+    position = "auto",
+    scale = 1,
+}
+
 hl.dsp.workspace.move({ 1, monitor = "DP-2" })
 hl.dsp.workspace.move({ 11, monitor = "HDMI-A-2" })
 
@@ -114,15 +121,6 @@ hl.window_rule {
 }
 
 hl.window_rule {
-    name = "floaters-dev",
-    match = {
-        title = "^(dev:).*"
-    },
-    float = true
-}
-
-
-hl.window_rule {
     name = "steam",
     match = {
         initial_class = "^(steam_app:).*"
@@ -140,11 +138,6 @@ hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
 hl.bind("SUPER+ F", hl.dsp.window.fullscreen())
 hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd("tofi-drun | xargs -I{} hyprctl dispatch 'hl.exec_cmd(\"{}\")'"))
-
-hl.bind("SUPER + left", hl.dsp.focus({ direction = "left" }))
-hl.bind("SUPER + right", hl.dsp.focus({ direction = "right" }))
-hl.bind("SUPER + up", hl.dsp.focus({ direction = "up" }))
-hl.bind("SUPER + down", hl.dsp.focus({ direction = "down" }))
 
 hl.bind("SUPER + left", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + right", hl.dsp.focus({ direction = "right" }))
