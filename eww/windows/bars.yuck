@@ -2,7 +2,7 @@
   :monitor 0
   :geometry (geometry :x "0%"
                       :y "10px"
-                      :width "2540px"
+                      :width {get_env("HOSTNAME") == "dreadnaught" ? "2540px" : "1900px" }
                       :height "36px"
                       :anchor "top center")
   :stacking "bottom"
@@ -14,7 +14,7 @@
   :monitor 1
   :geometry (geometry :x "0%"
                       :y "10px"
-                      :width "1900"
+                      :width "1900px"
                       :height "36px"
                       :anchor "top center")
   :stacking "bottom"

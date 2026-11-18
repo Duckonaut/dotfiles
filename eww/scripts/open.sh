@@ -4,6 +4,8 @@ ln -s -f "$HOME/.config/eww/scripts/colors-normal.scss" "$HOME/.config/eww/eww-c
 
 monitor_count=$(hyprctl monitors -j | jq -r 'length')
 
+HOSTNAME=${hostname} eww daemon
+
 eww open bar0
 
 if [ "$monitor_count" -gt 1 ]; then

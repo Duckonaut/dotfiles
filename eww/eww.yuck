@@ -1,3 +1,5 @@
+(defvar machine "unknown")
+
 (include "./modules/time.yuck")
 (include "./modules/power.yuck")
 (include "./modules/temperature.yuck")
