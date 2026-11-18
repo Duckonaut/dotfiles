@@ -1,4 +1,4 @@
-(defvar machine "unknown")
+(defvar machine {get_env("HOSTNAME")})
 
 (include "./modules/time.yuck")
 (include "./modules/power.yuck")

@@ -193,6 +193,18 @@ hl.bind("SUPER + P",
         "eww open --toggle --screen \"$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .id')\" powermenu"))
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/zentoggle.sh"))
 
+local function exec_get_output(cmd)
+    local h = assert(io.popen(cmd, 'r'))
+    local out = assert(h:read('*a'))
+    local ret = { h:close() }
+
+    return out
+end
+
+local function trim(s)
+    return s:match("^%s*(.-)%s*$")
+end
+
 hl.env("_JAVA_AWT_WM_NONEPARENTING", "1")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("LIBVA_DRIVER_NAME", "radeonsi")
@@ -201,6 +213,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+hl.env("HOSTNAME", trim(exec_get_output("hostname")))
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")

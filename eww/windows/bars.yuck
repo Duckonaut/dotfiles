@@ -22,6 +22,11 @@
   :exclusive true
   (bar-widget :monitor 1))
 
+(defvar laptop-only "(box (temperature) (power))")
+
+(defwidget bar-laptop-only []
+  (literal :content {machine == "banshee" ? laptop-only : ""}))
+
 (defwidget bar-widget [monitor]
   (centerbox
     :class "bar"
@@ -48,9 +53,8 @@
       (volume)
       (cpu)
       (memory)
-      (player-count)
-      ;(temperature)
-      ;(power)
+      ;(player-count)
+      (bar-laptop-only)
       (clock)
     )
   ))
